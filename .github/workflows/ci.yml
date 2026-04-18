@@ -28,7 +28,9 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Run pytest
-        run: pytest -q
+        run: |
+          export PYTHONPATH=.
+          pytest -q
 
       - name: Build Docker image
         run: docker build -t devops-flask-api:${{ github.sha }} .
